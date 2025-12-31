@@ -1,55 +1,67 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+Version change: N/A → 1.0.0
+List of modified principles:
+- Added: Spec-Driven Development
+- Added: Simplicity over Complexity
+- Added: In-Memory Data Integrity
+- Added: Clean Code Standards
+- Added: Deterministic Behavior
+- Added: CLI Usability
+Added sections: Project Constraints, Development Workflow
+Removed sections: None
+Templates requiring updates: N/A
+Follow-up TODOs: None
+-->
+
+# Python Console Application Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Spec-Driven Development
+All implementation must strictly follow approved specifications; No feature implementation without an approved spec; Every change must be traceable to requirements in specs_history
+<!-- Rationale: Ensures systematic development aligned with project objectives and prevents scope creep -->
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Simplicity over Complexity
+Design must suit beginner to intermediate Python learners; Start simple, follow YAGNI principles; No overengineering beyond Phase I requirements
+<!-- Rationale: Maintains accessibility for learning purposes and prevents unnecessary complexity -->
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. In-Memory Data Integrity
+Tasks exist only during runtime with no persistence layer; Data integrity maintained during single session; No file system persistence, databases, or serialization
+<!-- Rationale: Aligns with Phase I requirements for in-memory storage only -->
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Clean Code Standards
+Readable, modular, and maintainable Python code; Code must follow PEP 8 style guidelines; All code must be testable and properly structured
+<!-- Rationale: Ensures maintainable and educational codebase for learners -->
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Deterministic Behavior
+Each command produces predictable and testable results; Applications runs without crashes or unhandled exceptions; All features function correctly in a single session
+<!-- Rationale: Ensures reliable user experience and testable behavior -->
 
-### [PRINCIPLE_6_NAME]
+### VI. CLI Usability
+Clear prompts, consistent formatting, and user-friendly feedback; Single entry point for application execution; All interaction through command-line interface
+<!-- Rationale: Provides accessible interface appropriate for console application -->
 
+## Project Constraints
+- No external libraries unless explicitly required by spec
+- No GUI, web, or API components
+- No background services or async processing
+- Scope limited strictly to Phase I features (Add, View, Update, Delete, Mark Complete/Incomplete)
+- UV package manager required for environment management
+- Code must follow PEP 8 style guidelines
+- /src directory must contain all Python source code
+- specs_history/ must contain all specification iterations
 
-[PRINCIPLE__DESCRIPTION]
-
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
-
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Development Workflow
+- All requirements are traceable to specifications in specs_history
+- Repository structure matches defined deliverables
+- Each todo must have a unique ID, title, description, and completion status
+- Must implement all 5 basic features: Add, View, Update, Delete, Mark Complete/Incomplete
+- Codebase passes basic linting and readability review
+- Project meets Phase I objectives with no overengineering
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+Constitution supersedes all other practices; All implementation must comply with these principles; Amendments require documentation and approval; All PRs/reviews must verify compliance with spec-driven development and Phase I constraints; Use CLAUDE.md for runtime development guidance
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-12-31 | **Last Amended**: 2025-12-31
